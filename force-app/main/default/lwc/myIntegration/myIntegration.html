@@ -1,0 +1,17 @@
+<template>
+    
+        <lightning-card  title="Hello">
+             
+            <lightning-button label="New" slot="actions"></lightning-button>
+            <lightning-button label="Neutral" title="Fetch data" onclick={fetchFromOut} class="slds-m-left_x-small"></lightning-button>
+           
+             <template if:true={data.length}>
+            <lightning-datatable 
+            key-field="id" data={data} 
+            columns={columns} 
+            show-row-number-column="">
+        </lightning-datatable>
+       </template> 
+            <p slot="footer">Card Footer</p>
+        </lightning-card>
+</template>

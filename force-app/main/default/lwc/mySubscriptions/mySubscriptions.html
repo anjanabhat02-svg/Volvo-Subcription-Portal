@@ -1,0 +1,22 @@
+<template>
+    <div style="height: 300px;">
+        <lightning-input 
+            type="text" 
+            placeholder="search here" 
+            onblur={searchSubscription}>
+        </lightning-input>
+
+        <br/>
+
+        <lightning-datatable
+            key-field="id"
+            data={dataRes}
+            columns={columns}
+            onrowaction={showModalSection}>
+        </lightning-datatable>
+    </div>
+
+    <template if:true={showModal}>
+        <c-subscription-detail-modal onclosemodal={closeModal}></c-subscription-detail-modal>
+    </template>
+</template>
